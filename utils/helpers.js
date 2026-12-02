@@ -25,10 +25,13 @@ export const getImageUrls = (
       }
     }
 
-    current_image_url = parseAbsoluteOrRelativeUrl(
-      image_cdn,
-      current_image_url.trim()
-    );
+    current_image_url = current_image_url.trim();
+    if (current_image_url !== placeholder) {
+      current_image_url = parseAbsoluteOrRelativeUrl(
+        image_cdn,
+        current_image_url
+      );
+    }
     return current_image_url;
   });
   return gallery_images;

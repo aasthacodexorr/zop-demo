@@ -72,8 +72,7 @@ export default defineAppConfig({
         hours: "Closed",
       },
     ],
-    default_placeholder_image:
-      "https://zopsoftware-asset.b-cdn.net/image/3052a46429ae1b30c67d59f82c1b3a07/1691004750_0b3143a68b415b9465e9.jpg",
+    default_placeholder_image: "/new-arrival-placeholder.png",
   },
   site: {
     saas_api: "https://demo.zopsoftware.com",

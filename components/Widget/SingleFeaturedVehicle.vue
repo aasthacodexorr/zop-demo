@@ -22,6 +22,7 @@ const props = defineProps({
           "
           :uid="item.stock_no"
           :placeholder="dealershipConfig.default_placeholder_image"
+          :initial-index="1"
         ></CommonMiniGallery>
       </div>
       <div class="feature-title">

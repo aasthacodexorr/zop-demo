@@ -6,6 +6,7 @@
       :placeholder="placeholder"
       v-for="(image, index) in images"
       :src="image"
+      @error="usePlaceholder"
     />
     <BSpan
       class="d-inline-block bg-black p-1"
@@ -46,6 +47,11 @@
 const props = defineProps({
   images: { type: Array, required: true },
   placeholder: { type: String, required: false },
+  initialIndex: {
+    type: Number,
+    required: false,
+    default: 0,
+  },
   uid: {
     type: String,
     required: false,
@@ -53,7 +59,11 @@ const props = defineProps({
   },
 });
 
-const currentIndex = ref(0);
+const currentIndex = ref(
+  props.images.length > 0
+    ? Math.min(Math.max(props.initialIndex, 0), props.images.length - 1)
+    : 0
+);
 
 const decrementIndex = () => {
   if (currentIndex.value > 0) {
@@ -64,6 +74,12 @@ const decrementIndex = () => {
 const incrementIndex = () => {
   if (currentIndex.value < props.images.length - 1) {
     ++currentIndex.value;
+  }
+};
+
+const usePlaceholder = (event) => {
+  if (props.placeholder && event.target.src !== props.placeholder) {
+    event.target.src = props.placeholder;
   }
 };
 </script>
