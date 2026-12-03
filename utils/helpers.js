@@ -12,29 +12,34 @@ export const getImageUrls = (
     image_with_overlay_urls = "";
   }
 
-  let gallery_images = placeholder;
-  gallery_images = image_urls ? image_urls : gallery_images;
-  gallery_images = gallery_images.split(";");
-  image_with_overlay_urls = image_with_overlay_urls.split(";");
+  const image_urls_list = image_urls ? image_urls.split(";") : [];
+  const overlay_urls_list = image_with_overlay_urls.split(";");
 
-  gallery_images = gallery_images.map((image_url, index) => {
-    let current_image_url = image_url;
-    if (typeof image_with_overlay_urls[index] !== "undefined") {
-      if (image_with_overlay_urls[index].length > 1) {
-        current_image_url = image_with_overlay_urls[index];
+  const gallery_images = image_urls_list
+    .map((image_url, index) => {
+      let current_image_url = image_url.trim();
+      if (typeof overlay_urls_list[index] !== "undefined") {
+        const overlay_url = overlay_urls_list[index].trim();
+        if (overlay_url.length > 1) {
+          current_image_url = overlay_url;
+        }
       }
-    }
 
-    current_image_url = current_image_url.trim();
-    if (current_image_url !== placeholder) {
-      current_image_url = parseAbsoluteOrRelativeUrl(
-        image_cdn,
-        current_image_url
-      );
-    }
-    return current_image_url;
-  });
-  return gallery_images;
+      if (!current_image_url) {
+        return null;
+      }
+
+      if (current_image_url !== placeholder) {
+        current_image_url = parseAbsoluteOrRelativeUrl(
+          image_cdn,
+          current_image_url
+        );
+      }
+      return current_image_url;
+    })
+    .filter(Boolean);
+
+  return gallery_images.length > 0 ? gallery_images : [placeholder];
 };
 
 export const parseAbsoluteOrRelativeUrl = (base_url, url) => {

@@ -490,6 +490,26 @@ p.three-box-title {
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
+.feature-slde .inventory-feature-image {
+  height: 250px;
+}
+.feature-slde .inventory-feature-image > .row {
+  height: 100%;
+  margin: 0;
+}
+.feature-slde .inventory-feature-image > .row > img {
+  margin: 0;
+  padding: 0;
+}
+.feature-slde .inventory-feature-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background-color: #f8f9fa;
+}
 .feature-title-link {
   text-decoration: none;
 }

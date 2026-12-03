@@ -10,7 +10,7 @@ const props = defineProps({
 <template>
   <div class="h-100">
     <div class="feature-slde h-100 d-flex flex-column justify-content-between">
-      <div class="feature-image">
+      <div class="feature-image inventory-feature-image">
         <CommonMiniGallery
           :images="
             getImageUrls(
@@ -22,6 +22,7 @@ const props = defineProps({
           "
           :uid="item.stock_no"
           :placeholder="dealershipConfig.default_placeholder_image"
+          :initial-index="1"
         ></CommonMiniGallery>
       </div>
       <div class="feature-title">

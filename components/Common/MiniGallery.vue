@@ -5,8 +5,8 @@
       :key="`${uid}-MG-${index}`"
       :placeholder="placeholder"
       v-for="(image, index) in images"
-      :src="image"
-      @error="usePlaceholder"
+      :src="failedImages[index] ? placeholder : image"
+      @error="usePlaceholder(index)"
     />
     <BSpan
       class="d-inline-block bg-black p-1"
@@ -64,6 +64,7 @@ const currentIndex = ref(
     ? Math.min(Math.max(props.initialIndex, 0), props.images.length - 1)
     : 0
 );
+const failedImages = ref([]);
 
 const decrementIndex = () => {
   if (currentIndex.value > 0) {
@@ -77,9 +78,9 @@ const incrementIndex = () => {
   }
 };
 
-const usePlaceholder = (event) => {
-  if (props.placeholder && event.target.src !== props.placeholder) {
-    event.target.src = props.placeholder;
+const usePlaceholder = (index) => {
+  if (props.placeholder && !failedImages.value[index]) {
+    failedImages.value[index] = true;
   }
 };
 </script>
